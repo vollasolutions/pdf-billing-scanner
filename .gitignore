@@ -1,0 +1,13 @@
+credentials.json
+token.json
+logs/*.log
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.venv/
+*.egg-info/
+dist/
+build/
+.uv/
+.claude/

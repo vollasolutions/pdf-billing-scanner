@@ -1,0 +1,48 @@
+# PDF Scanner Pipeline Configuration
+# Edit this file to change categories, paths, model names, or thresholds.
+
+[paths]
+inbox     = "/Users/willh/Documents/inbox"
+processed = "/Users/willh/Documents/processed"
+holding   = "/Users/willh/Documents/holding"
+logs      = "/Users/willh/code/pdf-scanner/logs/pipeline.log"
+
+[categories]
+# Add, remove, or rename categories freely.
+# The classifier is prompted with this exact list — no code changes needed.
+list = [
+  "Mortgage",
+  "Banking",
+  "Utilities",
+  "Insurance",
+  "Medical",
+  "Taxes",
+  "Auto",
+  "Investment",
+  "Other",
+]
+
+[ollama]
+base_url        = "http://localhost:11434"
+classify_model  = "qwen2.5:32b"
+vision_model    = "llama3.2-vision:11b"
+# Seconds to wait for text classification calls (Qwen2.5-32B)
+request_timeout = 300
+# Seconds to wait per page for vision OCR calls (Llama 3.2 Vision).
+# Cold model load takes 2-4 min; warm calls are ~30-60s per page.
+vision_timeout  = 360
+# If pdfplumber extracts fewer than this many characters, fall back to vision OCR
+min_text_chars  = 100
+
+[classification]
+# Documents classified below this confidence go to holding/ for manual review.
+# Range: 0.0–1.0. Default 0.75 is a good starting point.
+# Lower it (e.g. 0.65) to auto-file more docs; raise it (e.g. 0.85) to be more conservative.
+confidence_threshold = 0.75
+
+[google_drive]
+# Top-level folder name in your Google Drive (created if it doesn't exist)
+root_folder_name = "Documents"
+# Absolute paths to OAuth credentials (see SETUP.md for how to obtain these)
+credentials_file = "/Users/willh/code/pdf-scanner/credentials.json"
+token_file       = "/Users/willh/code/pdf-scanner/token.json"
